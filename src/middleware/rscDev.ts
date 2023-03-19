@@ -78,22 +78,7 @@ const rscDefault: MiddlewareCreator = (config) => {
     url.pathToFileURL = savedPathToFileURL;
   };
 
-  const bundlerConfig = new Proxy(
-    {},
-    {
-      get(_target, id: string) {
-        const [filePath, name] = id.split("#");
-        return {
-          id: filePath,
-          chunks: [],
-          name,
-          async: true,
-        };
-      },
-    }
-  );
-
-  const entriesFile = path.resolve(dir, config.files?.entries || "entries.js");
+  const entriesFile = path.join(dir, config.files?.entriesJs || "entries.js");
   let getEntry: GetEntry | undefined;
   let prefetcher: Prefetcher | undefined;
   try {
@@ -175,6 +160,21 @@ import('${filePath}');`;
     }
     return code;
   };
+
+  const bundlerConfig = new Proxy(
+    {},
+    {
+      get(_target, id: string) {
+        const [filePath, name] = id.split("#");
+        return {
+          id: filePath,
+          chunks: [],
+          name,
+          async: true,
+        };
+      },
+    }
+  );
 
   return async (req, res, next) => {
     const url = new URL(req.url || "", "http://" + req.headers.host);
