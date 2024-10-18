@@ -5,9 +5,9 @@ import type { default as RSDWClientType } from 'react-server-dom-webpack/client.
 import { injectRSCPayload } from 'rsc-html-stream/server';
 
 import type * as WakuClientType from '../../client.js';
-import type { EntriesPrd } from '../../server.js';
+import type { EntriesPrd } from '../../minimal/server.js';
 import { SRC_MAIN } from '../constants.js';
-import type { ResolvedConfig } from '../config.js';
+import type { PureConfig } from '../config.js';
 import { concatUint8Arrays } from '../utils/stream.js';
 import {
   joinPath,
@@ -24,6 +24,7 @@ export const CLIENT_MODULE_MAP = {
   'rd-server': 'react-dom/server.edge',
   'rsdw-client': 'react-server-dom-webpack/client.edge',
   'waku-client': 'waku/client',
+  'waku-minimal-client': 'waku/minimal/client',
 } as const;
 export const CLIENT_PREFIX = 'client/';
 
@@ -168,7 +169,7 @@ const rectifyHtml = () => {
 
 export const renderHtml = async (
   opts: {
-    config: Omit<ResolvedConfig, 'middleware'>;
+    config: PureConfig;
     pathname: string;
     searchParams: URLSearchParams;
     htmlHead: string;
